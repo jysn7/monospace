@@ -10,7 +10,8 @@ Monospace is a multi-tenant agency operations app built with Next.js, TypeScript
 | Team management | Implemented staff/client invitations, member roles and access, role presets, and workspace switching |
 | Admin dashboard | UI is present but uses mock data |
 | Client portal dashboard | UI is present but uses mock data |
-| CRM, delivery, billing, and content management | Database types and navigation scaffolding exist; feature pages and workflows are not implemented |
+| CRM | Implemented company, contact, deal pipeline, task, activity, inbox, and CRM settings workflows |
+| Delivery, billing, and content management | Database types and navigation scaffolding exist; feature pages and workflows are not implemented |
 
 See the [feature guides](docs/README.md#feature-guides) for the exact scope and code entry points.
 

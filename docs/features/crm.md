@@ -1,18 +1,32 @@
 # CRM
 
-**Status: not built.** The `features/crm/` directory contains four empty files under `components/`; there are no CRM route pages or working CRM queries/actions in the current app.
+**Status: implemented** for staff-facing CRM workflows.
 
-## What exists
+## Routes
 
-- CRM-oriented navigation links are declared in `config/nav.admin.ts` (pipeline, companies, contacts, tasks, inbox).
-- CRM table and enum shapes exist in the generated [`database.types.ts`](../../types/database.types.ts), including companies, contacts, pipelines, deals, activities, and tasks.
-- The admin dashboard displays illustrative lead/activity data from `lib/mock/dashboard.ts`.
+- `/admin/crm/pipeline` — deal pipeline, stage movement, deal detail, lost reasons, and deal creation.
+- `/admin/crm/companies` — searchable/filterable company list, bulk operations, CSV import, and company creation.
+- `/admin/crm/companies/[id]` — company detail, contacts, deals, activities, editing, assignment, and deletion.
+- `/admin/crm/contacts` — organization-wide contact list with search and company/primary filters.
+- `/admin/crm/tasks` — all tasks, assigned tasks, overdue tasks, and task CRUD.
+- `/admin/crm/activities` — filterable organization activity feed.
+- `/admin/crm/inbox` — form-submission inbox, spam handling, and submission conversion.
+- `/admin/crm/settings` — lead sources, lost reasons, and pipeline-stage configuration.
 
-These are schema types, nav definitions, and mock UI only; they do not implement CRM workflows or persist dashboard data.
+Every CRM route requires the `crm` module with at least `view`; CRM settings additionally requires `manage`. Route guards and organization selection use `requireStaff` and the active-org cookie.
 
-## Before building
+## Implementation
 
-Confirm the database functions, validation rules, and authorization policy first. Add routes, feature queries/actions/schemas/components, wire only completed routes into navigation, and replace dashboard fixtures only after real CRM reads are available.
+- `features/crm/queries.ts` contains organization-scoped reads and typed row shapes.
+- `features/crm/actions.ts` contains validated `"use server"` mutations that call CRM RPCs and revalidate affected routes.
+- `features/crm/schemas.ts` validates action inputs with Zod.
+- `features/crm/components/` contains the feature-specific tables, sheets, filters, pipeline UI, and settings editors.
 
-See the [database reference](../database.md) for the CRM-related table names.
+Mutations include company/contact/deal/task CRUD, bulk operations, assignment, pipeline moves, lead-source and lost-reason management, pipeline-stage reordering, activity creation, and form-submission handling.
+
+## Data and authorization
+
+CRM reads and writes use Supabase RPCs exposed in the generated database snapshot. The implementation does not demonstrate the deployed database's authorization policy; route access and database function permissions must both be configured correctly. `crm_stats` supplies CRM summary data to the feature implementation, while the admin dashboard currently remains mock-backed.
+
+See the [database reference](../database.md) for the CRM tables and exposed functions.
 

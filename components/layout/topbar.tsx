@@ -62,7 +62,7 @@ export function Topbar({
               const last = i === trail.length - 1;
               return (
                 <React.Fragment key={crumb.href}>
-                  <BreadcrumbItem className={last ? "" : "hidden md:inline-flex"}>
+                  <BreadcrumbItem className={last ? "min-w-0" : "hidden shrink-0 md:inline-flex"}>
                     {last ? (
                       <BreadcrumbPage className="truncate text-foreground">
                         {crumb.label}
@@ -73,11 +73,11 @@ export function Topbar({
                           <Link
                             href={crumb.href}
                             className="transition hover:text-foreground"
-                          />
+                          >
+                            {crumb.label}
+                          </Link>
                         }
-                      >
-                        {crumb.label}
-                      </BreadcrumbLink>
+                      />
                     )}
                   </BreadcrumbItem>
                   {!last && <BreadcrumbSeparator className="hidden md:block" />}

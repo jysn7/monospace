@@ -14,7 +14,7 @@ This documentation is based on the source files in this repository. It distingui
 | --- | --- | --- |
 | Authentication | [Auth](features/auth.md) | Working flows in the app |
 | Team and access | [Team](features/team.md) | Working staff/team management |
-| CRM | [CRM](features/crm.md) | Not built; empty feature stubs |
+| CRM | [CRM](features/crm.md) | Working company, contact, pipeline, task, activity, inbox, and settings workflows |
 | Delivery | [Delivery](features/delivery.md) | Not built; no feature implementation |
 | Billing | [Billing](features/billing.md) | Not built; no feature implementation |
 | Content management | [CMS/content](features/cms.md) | Not built; no feature implementation |

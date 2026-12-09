@@ -6,9 +6,10 @@ Monospace is a multi-tenant agency operations app for staff and clients. The rep
 
 - **Authentication:** sign-in/out, staff/client invitation acceptance, password reset, and forced password changes are implemented.
 - **Team:** member and invitation lists, staff/client invites, role and module access changes, role presets, and organization switching are implemented.
+- **CRM:** company, contact, deal, pipeline, task, activity, form-submission inbox, and CRM settings workflows are implemented.
 - **Admin dashboard:** UI exists, but its data comes from `lib/mock/dashboard.ts`.
 - **Client portal:** shell and dashboard exist, but the dashboard is mock-backed and linked business pages are absent.
-- **CRM, delivery, billing, and content management:** database type definitions and navigation entries exist; feature pages and workflows are not built.
+- **Delivery, billing, and content management:** database type definitions and navigation entries exist; feature pages and workflows are not built.
 
 Do not treat a table type, mock widget, or sidebar link as proof of a working feature. The [feature guides](README.md#feature-guides) describe each area's actual status.
 
@@ -57,7 +58,7 @@ Use the existing auth/team feature pattern: validate mutation inputs with Zod, k
 
 `types/database.types.ts` is the available schema snapshot. No SQL migrations, DDL, RLS policy definitions, or database function bodies are checked into this repository. Do not infer deployed behavior or authorization from the types alone; read the [database reference](database.md) before extending data access.
 
-One known consistency issue: module naming uses `content` in `config/modules.ts` and admin navigation, but `cms` in `features/team/components/module-access.tsx`. Verify the canonical database key before changing module access.
+Module keys are centralized in `config/modules.ts` and currently include `cms`, `crm`, `delivery`, `billing`, `team`, and `settings`. The team access editor also exposes the same key set.
 
 ## Read next
 

@@ -7,12 +7,14 @@ export function Panel({
   title,
   description,
   action,
+  actions,
   children,
   className,
 }: {
   title: string;
   description?: string;
   action?: { label: string; href: string };
+  actions?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -31,6 +33,7 @@ export function Panel({
             {action.label} ↗
           </Link>
         )}
+        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </CardHeader>
       <CardContent className="px-4 md:px-5">{children}</CardContent>
     </Card>

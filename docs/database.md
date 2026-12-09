@@ -44,7 +44,11 @@ The presence of these table types does not mean that their app workflows are imp
 
 `list_org_members`, `list_org_invitations`, `list_org_companies`, `list_role_presets`, `create_role_preset`, `update_role_preset`, `delete_role_preset`, `set_member_role`, `set_member_status`, `set_member_access`
 
-The team/auth code calls these functions in `features/team/`, `features/auth/`, and `lib/auth/`. The generated types include no CRM, delivery, billing, or CMS CRUD RPCs.
+### CRM
+
+`get_default_pipeline`, `list_companies`, `get_company`, `create_company`, `update_company`, `delete_company`, `bulk_delete_companies`, `bulk_assign_companies`, `assign_company_to_me`, `list_contacts`, `list_all_contacts`, `create_contact`, `update_contact`, `delete_contact`, `bulk_delete_contacts`, `list_deals`, `get_deal`, `create_deal`, `update_deal`, `move_deal`, `delete_deal`, `assign_deal_to_me`, `bulk_delete_deals`, `bulk_assign_deals`, `list_deal_items`, `add_deal_item`, `delete_deal_item`, `list_company_deals`, `list_activities`, `list_company_activities`, `create_activity`, `list_tasks`, `list_my_tasks`, `list_overdue_tasks`, `get_task`, `create_task`, `update_task`, `complete_task`, `reopen_task`, `delete_task`, `list_lead_sources`, `create_lead_source`, `update_lead_source`, `delete_lead_source`, `list_lost_reasons`, `create_lost_reason`, `update_lost_reason`, `delete_lost_reason`, `create_pipeline_stage`, `update_pipeline_stage`, `delete_pipeline_stage`, `reorder_pipeline_stages`, `crm_stats`, `list_form_submissions`, `mark_submission_spam`, and `convert_submission`.
+
+The team, auth, and CRM code calls these functions in `features/team/`, `features/auth/`, `features/crm/`, and `lib/auth/`. The generated types include no delivery, billing, or CMS CRUD RPCs.
 
 ## Enum groups represented
 

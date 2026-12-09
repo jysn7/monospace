@@ -18,25 +18,29 @@ export function FormField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <Label htmlFor={htmlFor} className="text-xs font-normal tracking-widest text-foreground/50">
+        <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
           {label}
         </Label>
         {action}
       </div>
       {children}
       {error ? (
-        <p role="alert" className="text-xs text-foreground">{error}</p>
+        <p role="alert" className="text-xs text-danger">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-foreground/30">{hint}</p>
+        <p className="text-xs text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );
 }
 
-export const inputClass =
-  "h-11 rounded-xl border-foreground/10 bg-background px-4 text-sm tracking-tight placeholder:text-foreground/30 focus-visible:border-foreground/40 focus-visible:ring-0";
+const baseField =
+  "w-full rounded-md border border-border bg-background text-sm outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/50";
+
+export const inputClass = `h-9 px-3 ${baseField}`;
+
+export const areaClass = `p-3 ${baseField}`;
 
 export const primaryButtonClass =
-  "h-11 w-full rounded-xl bg-foreground text-sm tracking-tight text-background hover:bg-foreground/90 disabled:opacity-50";
+  "h-9 w-full rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50";

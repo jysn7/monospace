@@ -36,6 +36,6 @@ The app context distinguishes staff memberships from client-company memberships.
 
 - Invitation tokens are returned by `create_invitation` and passed into link generation; handle them only on the server.
 - Resend is required for delivery of invitation email.
-- There is a module-key mismatch to resolve before changing access presets: [development guide](../development.md#module-key-consistency-note).
+- Module access keys are `crm`, `delivery`, `billing`, `cms`, `team`, and `settings`; see [development guide](../development.md#module-key-consistency-note).
 - Client invitation flow exists, but the client portal's business workflows remain unbuilt; see [portal status](portal.md).
 

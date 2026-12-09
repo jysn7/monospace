@@ -1,5 +1,5 @@
-// Placeholder keys and levels: match these to your modules table when you connect the backend.
-export const MODULES = ["crm", "delivery", "billing", "content", "team", "settings"] as const;
+// Module keys match the public.modules table in the database.
+export const MODULES = ["crm", "delivery", "billing", "cms", "team", "settings"] as const;
 export type ModuleKey = (typeof MODULES)[number];
 
 export const ACCESS_LEVELS = ["none", "view", "edit", "manage"] as const;
@@ -9,10 +9,10 @@ export const LEVEL_RANK: Record<AccessLevel, number> = { none: 0, view: 1, edit:
 export type NavItem = {
   label: string;
   href: string;
-  icon: number;                                        // index into the dot icons
+  icon: number;
   exact?: boolean;
   badge?: string | number;
-  access?: { module: ModuleKey; level: AccessLevel };  // hidden when the user lacks it
+  access?: { module: ModuleKey; level: AccessLevel };
 };
 
 export type NavGroup = { title?: string; items: NavItem[] };

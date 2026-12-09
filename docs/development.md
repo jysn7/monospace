@@ -51,7 +51,7 @@ features/<feature>/
   components/             Feature-only UI
 ```
 
-Not every folder has all of these files. The CRM files are currently empty, and several feature directories contain no implementation. For a new data-backed feature, follow this sequence:
+Not every folder has all of these files. CRM is an implemented data-backed example, while several feature directories still contain no implementation. For a new data-backed feature, follow this sequence:
 
 1. Confirm the database function and behavior exist; generated types alone do not prove an RPC is deployed or authorized.
 2. Add/confirm typed input validation in `schemas.ts`.
@@ -79,7 +79,7 @@ Not every folder has all of these files. The CRM files are currently empty, and 
 
 ## Module-key consistency note
 
-Module labels currently differ across files: `config/modules.ts` and `config/nav.admin.ts` use `content`, while `features/team/components/module-access.tsx` lists `cms`. Verify the key expected by the database before changing access behavior; do not silently introduce another spelling.
+Module keys are declared in `config/modules.ts` as `crm`, `delivery`, `billing`, `cms`, `team`, and `settings`. Keep the team access editor and admin navigation on those keys. The URL area for content routes remains `/admin/content`, but the access module key is `cms`.
 
 ## Validation
 

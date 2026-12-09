@@ -2624,6 +2624,76 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: Json }
+      add_deal_item: {
+        Args: {
+          p_deal: string
+          p_description: string
+          p_qty: number
+          p_unit_amount_cents: number
+        }
+        Returns: string
+      }
+      assign_company_to_me: { Args: { p_company: string }; Returns: undefined }
+      assign_deal_to_me: { Args: { p_deal: string }; Returns: undefined }
+      bulk_assign_companies: {
+        Args: { p_company_ids: string[]; p_owner?: string }
+        Returns: number
+      }
+      bulk_assign_deals: {
+        Args: { p_deal_ids: string[]; p_owner?: string }
+        Returns: number
+      }
+      bulk_delete_companies: {
+        Args: { p_company_ids: string[] }
+        Returns: number
+      }
+      bulk_delete_contacts: {
+        Args: { p_contact_ids: string[] }
+        Returns: number
+      }
+      bulk_delete_deals: { Args: { p_deal_ids: string[] }; Returns: number }
+      complete_task: { Args: { p_task: string }; Returns: undefined }
+      convert_submission: {
+        Args: { p_company_name: string; p_submission: string }
+        Returns: string
+      }
+      create_activity: {
+        Args: {
+          p_body?: string
+          p_company?: string
+          p_contact?: string
+          p_deal?: string
+          p_type?: Database["public"]["Enums"]["activity_type"]
+        }
+        Returns: string
+      }
+      create_company: {
+        Args: { p_name: string; p_org: string }
+        Returns: string
+      }
+      create_contact: {
+        Args: {
+          p_company: string
+          p_email?: string
+          p_full_name: string
+          p_is_primary?: boolean
+          p_job_title?: string
+          p_phone?: string
+        }
+        Returns: string
+      }
+      create_deal: {
+        Args: {
+          p_company: string
+          p_currency?: string
+          p_expected_close_date?: string
+          p_org: string
+          p_title: string
+          p_value_monthly_cents?: number
+          p_value_once_off_cents?: number
+        }
+        Returns: string
+      }
       create_invitation: {
         Args: {
           p_access?: Json
@@ -2640,8 +2710,20 @@ export type Database = {
           token: string
         }[]
       }
+      create_lead_source: {
+        Args: { p_name: string; p_org: string }
+        Returns: string
+      }
+      create_lost_reason: {
+        Args: { p_name: string; p_org: string }
+        Returns: string
+      }
       create_organization: {
         Args: { p_name: string; p_slug: string }
+        Returns: string
+      }
+      create_pipeline_stage: {
+        Args: { p_name: string; p_pipeline: string; p_probability?: number }
         Returns: string
       }
       create_role_preset: {
@@ -2653,11 +2735,250 @@ export type Database = {
         }
         Returns: string
       }
+      create_task: {
+        Args: {
+          p_assignee?: string
+          p_company?: string
+          p_deal?: string
+          p_due_at?: string
+          p_org: string
+          p_title: string
+        }
+        Returns: string
+      }
+      crm_stats: { Args: { p_org: string }; Returns: Json }
+      delete_company: { Args: { p_company: string }; Returns: undefined }
+      delete_contact: { Args: { p_contact: string }; Returns: undefined }
+      delete_deal: { Args: { p_deal: string }; Returns: undefined }
+      delete_deal_item: { Args: { p_item: string }; Returns: undefined }
+      delete_lead_source: { Args: { p_source: string }; Returns: undefined }
+      delete_lost_reason: { Args: { p_reason: string }; Returns: undefined }
+      delete_pipeline_stage: { Args: { p_stage: string }; Returns: undefined }
       delete_role_preset: { Args: { p_preset_id: string }; Returns: undefined }
+      delete_task: { Args: { p_task: string }; Returns: undefined }
+      get_company: { Args: { p_company: string }; Returns: Json }
+      get_deal: { Args: { p_deal: string }; Returns: Json }
+      get_default_pipeline: {
+        Args: { p_org: string }
+        Returns: {
+          pipeline_id: string
+          pipeline_name: string
+          stages: Json
+        }[]
+      }
       get_invitation_details: { Args: { p_token: string }; Returns: Json }
       get_my_context: { Args: Record<PropertyKey, never>; Returns: Json }
       get_my_profile: { Args: Record<PropertyKey, never>; Returns: Json }
       get_org_name: { Args: { p_org: string }; Returns: string }
+      get_task: { Args: { p_task: string }; Returns: Json }
+      list_activities: {
+        Args: {
+          p_company?: string
+          p_deal?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_type?: Database["public"]["Enums"]["activity_type"]
+          p_user?: string
+        }
+        Returns: {
+          body: string
+          company_id: string
+          company_name: string
+          contact_id: string
+          contact_name: string
+          deal_id: string
+          deal_title: string
+          id: string
+          occurred_at: string
+          type: Database["public"]["Enums"]["activity_type"]
+          user_id: string
+          user_name: string
+        }[]
+      }
+      list_all_contacts: {
+        Args: {
+          p_company?: string
+          p_dir?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_primary_only?: boolean
+          p_search?: string
+          p_sort?: string
+        }
+        Returns: {
+          company_id: string
+          company_name: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_primary: boolean
+          job_title: string
+          phone: string
+          total_count: number
+        }[]
+      }
+      list_companies: {
+        Args: {
+          p_dir?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_owner?: string
+          p_search?: string
+          p_sort?: string
+          p_source?: string
+          p_stage?: Database["public"]["Enums"]["lifecycle_stage"]
+        }
+        Returns: {
+          city: string
+          created_at: string
+          id: string
+          industry: string
+          lifecycle_stage: Database["public"]["Enums"]["lifecycle_stage"]
+          name: string
+          owner_name: string
+          owner_user_id: string
+          source_id: string
+          source_name: string
+          total_count: number
+          updated_at: string
+          website: string
+        }[]
+      }
+      list_company_activities: {
+        Args: { p_company: string }
+        Returns: {
+          body: string
+          contact_id: string
+          deal_id: string
+          id: string
+          occurred_at: string
+          type: Database["public"]["Enums"]["activity_type"]
+          user_id: string
+          user_name: string
+        }[]
+      }
+      list_company_deals: {
+        Args: { p_company: string }
+        Returns: {
+          created_at: string
+          currency: string
+          expected_close_date: string
+          id: string
+          owner_name: string
+          stage_name: string
+          status: Database["public"]["Enums"]["deal_status"]
+          title: string
+          value_monthly_cents: number
+          value_once_off_cents: number
+        }[]
+      }
+      list_contacts: {
+        Args: { p_company: string }
+        Returns: {
+          company_id: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_primary: boolean
+          job_title: string
+          phone: string
+        }[]
+      }
+      list_deal_items: {
+        Args: { p_deal: string }
+        Returns: {
+          description: string
+          id: string
+          line_subtotal_cents: number
+          qty: number
+          sort_order: number
+          unit_amount_cents: number
+        }[]
+      }
+      list_deals: {
+        Args: {
+          p_dir?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_owner?: string
+          p_pipeline: string
+          p_search?: string
+          p_sort?: string
+          p_status?: Database["public"]["Enums"]["deal_status"]
+        }
+        Returns: {
+          company_id: string
+          company_name: string
+          created_at: string
+          currency: string
+          expected_close_date: string
+          id: string
+          owner_name: string
+          owner_user_id: string
+          stage_id: string
+          stage_name: string
+          status: Database["public"]["Enums"]["deal_status"]
+          title: string
+          total_count: number
+          updated_at: string
+          value_monthly_cents: number
+          value_once_off_cents: number
+        }[]
+      }
+      list_form_submissions: {
+        Args: {
+          p_form_key?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_status?: string
+        }
+        Returns: {
+          consent_snapshot: Json
+          converted_company_id: string
+          created_at: string
+          form_key: string
+          id: string
+          payload: Json
+          status: string
+          total_count: number
+        }[]
+      }
+      list_lead_sources: {
+        Args: { p_org: string }
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
+      list_lost_reasons: {
+        Args: { p_org: string }
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
+      list_my_tasks: {
+        Args: { p_org: string }
+        Returns: {
+          assignee_id: string
+          assignee_name: string
+          company_id: string
+          company_name: string
+          completed_at: string
+          created_at: string
+          deal_id: string
+          due_at: string
+          id: string
+          title: string
+        }[]
+      }
       list_org_companies: {
         Args: { p_org: string }
         Returns: {
@@ -2693,6 +3014,21 @@ export type Database = {
           user_id: string
         }[]
       }
+      list_overdue_tasks: {
+        Args: { p_org: string }
+        Returns: {
+          assignee_id: string
+          assignee_name: string
+          company_id: string
+          company_name: string
+          completed_at: string
+          created_at: string
+          deal_id: string
+          due_at: string
+          id: string
+          title: string
+        }[]
+      }
       list_role_presets: {
         Args: { p_org: string }
         Returns: {
@@ -2703,13 +3039,41 @@ export type Database = {
           role: Database["public"]["Enums"]["member_role"]
         }[]
       }
+      list_tasks: {
+        Args: { p_org: string }
+        Returns: {
+          assignee_id: string
+          assignee_name: string
+          company_id: string
+          company_name: string
+          completed_at: string
+          created_at: string
+          deal_id: string
+          due_at: string
+          id: string
+          title: string
+        }[]
+      }
       mark_password_changed: {
         Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      mark_submission_spam: {
+        Args: { p_submission: string }
+        Returns: undefined
+      }
+      move_deal: {
+        Args: { p_deal: string; p_lost_reason?: string; p_stage: string }
         Returns: undefined
       }
       needs_password_change: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      reopen_task: { Args: { p_task: string }; Returns: undefined }
+      reorder_pipeline_stages: {
+        Args: { p_pipeline: string; p_stage_ids: string[] }
+        Returns: undefined
       }
       revoke_invitation: {
         Args: { p_invitation_id: string }
@@ -2734,12 +3098,71 @@ export type Database = {
         }
         Returns: undefined
       }
+      update_company: {
+        Args: {
+          p_city?: string
+          p_company: string
+          p_industry?: string
+          p_lifecycle?: Database["public"]["Enums"]["lifecycle_stage"]
+          p_name: string
+          p_notes?: string
+          p_owner_user_id?: string
+          p_source_id?: string
+          p_website?: string
+        }
+        Returns: undefined
+      }
+      update_contact: {
+        Args: {
+          p_contact: string
+          p_email?: string
+          p_full_name: string
+          p_is_primary?: boolean
+          p_job_title?: string
+          p_phone?: string
+        }
+        Returns: undefined
+      }
+      update_deal: {
+        Args: {
+          p_deal: string
+          p_expected_close_date?: string
+          p_owner_user_id?: string
+          p_title: string
+          p_value_monthly_cents?: number
+          p_value_once_off_cents?: number
+        }
+        Returns: undefined
+      }
+      update_lead_source: {
+        Args: { p_name: string; p_source: string }
+        Returns: undefined
+      }
+      update_lost_reason: {
+        Args: { p_name: string; p_reason: string }
+        Returns: undefined
+      }
+      update_pipeline_stage: {
+        Args: { p_name: string; p_probability: number; p_stage: string }
+        Returns: undefined
+      }
       update_role_preset: {
         Args: {
           p_access: Json
           p_name: string
           p_preset_id: string
           p_role: Database["public"]["Enums"]["member_role"]
+        }
+        Returns: undefined
+      }
+      update_task: {
+        Args: {
+          p_assignee?: string
+          p_company?: string
+          p_deal?: string
+          p_due_at?: string
+          p_task: string
+          p_title: string
         }
         Returns: undefined
       }
